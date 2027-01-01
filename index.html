@@ -3,25 +3,36 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171923" />
     <title>www.holos.com — Oyun ve Sesli Sohbet</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="holos-app-icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="holos-app-icon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=5" />
   </head>
   <body>
     <section class="login-screen" id="loginScreen">
       <div class="login-card">
         <div class="login-brand">
-          <div class="login-mark">H</div>
+          <div class="login-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M18 15a6 6 0 0 1 12 0v10a6 6 0 0 1-12 0V15Z"/><path d="M13 23v2a11 11 0 0 0 22 0v-2M24 36v6m-6 0h12M8 19v8m32-8v8"/></svg>
+          </div>
           <div>
             <p>SES &amp; OYUN TOPLULUĞU</p>
             <h1>www.holos.com</h1>
           </div>
         </div>
+        <button type="button" class="install-app" id="installApp">Uygulamayı yükle</button>
         <form id="loginForm" class="login-form">
-          <h2>Tekrar hoş geldin</h2>
-          <p>Arkadaşların seni bekliyor.</p>
+          <div class="auth-tabs">
+            <button type="button" class="auth-tab active" data-auth-mode="login">Giriş yap</button>
+            <button type="button" class="auth-tab" data-auth-mode="register">Hesap oluştur</button>
+          </div>
+          <h2 id="authTitle">Tekrar hoş geldin</h2>
+          <p id="authSubtitle">Arkadaşların seni bekliyor.</p>
           <label>
             Kullanıcı adı
             <input id="usernameInput" type="text" placeholder="Kullanıcı adınız" autocomplete="username" />
@@ -33,8 +44,13 @@
               <button type="button" id="togglePassword" aria-label="Şifreyi göster">Göster</button>
             </div>
           </label>
-          <button class="login-button" type="submit">Giriş Yap</button>
+          <label id="confirmPasswordRow" hidden>
+            Şifreyi tekrar gir
+            <input id="confirmPasswordInput" type="password" placeholder="Şifreni doğrula" autocomplete="new-password" />
+          </label>
+          <button class="login-button" id="authSubmit" type="submit">Giriş Yap</button>
           <div class="login-error" id="loginError" role="alert"></div>
+          <p class="local-account-note">Hesap bu cihazda saklanır; başka cihazlarda kullanılamaz.</p>
         </form>
       </div>
     </section>
@@ -79,22 +95,25 @@
           </div>
 
           <div class="nav-section">
-            <button class="section-title" data-toggle-section>
-              <span class="section-caret">⌄</span>
-              SESLİ ODALAR
-            </button>
+            <div class="section-heading-row">
+              <button class="section-title" data-toggle-section>
+                <span class="section-caret">⌄</span>
+                SESLİ ODALAR
+              </button>
+              <button type="button" class="room-manage-button" id="roomSettingsButton" aria-label="Odaları düzenle" title="Odaları düzenle">✎</button>
+            </div>
             <button class="channel voice-channel room-bulent" data-join="Bülent" data-room="bulent">
               <span class="speaker-icon">
                 <svg viewBox="0 0 24 24"><path d="M11 5 6.5 9H3v6h3.5l4.5 4V5Zm5.5 1.5a7 7 0 0 1 0 11M14 9a3.5 3.5 0 0 1 0 6"/></svg>
               </span>
-              <span>Bülent</span>
+              <span class="room-name-label">Bülent</span>
               <span class="channel-count">3</span>
             </button>
             <button class="channel voice-channel room-game" data-join="Oyun Odası" data-room="game">
               <span class="speaker-icon">
                 <svg viewBox="0 0 24 24"><path d="M11 5 6.5 9H3v6h3.5l4.5 4V5Zm5.5 1.5a7 7 0 0 1 0 11M14 9a3.5 3.5 0 0 1 0 6"/></svg>
               </span>
-              <span>Oyun Odası</span>
+              <span class="room-name-label">Oyun Odası</span>
               <span class="channel-count">3</span>
             </button>
             <div class="voice-members">
@@ -106,7 +125,7 @@
               <span class="speaker-icon">
                 <svg viewBox="0 0 24 24"><path d="M11 5 6.5 9H3v6h3.5l4.5 4V5Zm5.5 1.5a7 7 0 0 1 0 11M14 9a3.5 3.5 0 0 1 0 6"/></svg>
               </span>
-              <span>AFK</span>
+              <span class="room-name-label">AFK</span>
             </button>
           </div>
         </nav>
@@ -157,13 +176,21 @@
           </div>
         </header>
 
-        <div class="voice-stage" id="voiceStage">
+        <div class="voice-stage" id="voiceStage" data-room="bulent">
           <div class="voice-stage-head">
             <div>
               <p><span class="live-pulse"></span> SES ODASI ÖNİZLEMESİ</p>
               <h3 id="voiceStageTitle">Bülent</h3>
             </div>
+            <div class="voice-art" aria-label="HOLOS mikrofon ve ses dalgası">
+              <svg viewBox="0 0 48 48"><path d="M18 15a6 6 0 0 1 12 0v10a6 6 0 0 1-12 0V15Z"/><path d="M13 23v2a11 11 0 0 0 22 0v-2M24 36v6m-6 0h12M8 19v8m32-8v8"/></svg>
+            </div>
             <div class="voice-quality"><span>ÖNİZLEME MODU</span><b>▂▄▆█</b></div>
+          </div>
+          <div class="room-quick-switch" aria-label="Ses odaları">
+            <button type="button" data-join="Bülent" data-room="bulent"><span class="room-name-label">Bülent</span></button>
+            <button type="button" data-join="Oyun Odası" data-room="game"><span class="room-name-label">Oyun Odası</span></button>
+            <button type="button" data-join="AFK" data-room="afk"><span class="room-name-label">AFK</span></button>
           </div>
           <div class="voice-grid" id="voiceGrid">
             <div class="voice-user speaking" data-user="Emrahcan72">
@@ -301,6 +328,29 @@
             </select>
           </label>
           <div class="settings-divider"></div>
+          <div class="settings-subtitle">ODA İSİMLERİ VE RENKLERİ</div>
+          <label class="room-pref">
+            <span>Bülent odası</span>
+            <input class="room-name-input" data-room-name="bulent" value="Bülent" maxlength="24" />
+            <select class="room-theme-select" data-room-theme="bulent" aria-label="Bülent oda rengi">
+              <option value="purple">Mor</option><option value="teal">Turkuaz</option><option value="gold">Altın</option><option value="blue">Mavi</option><option value="rose">Mercan</option>
+            </select>
+          </label>
+          <label class="room-pref">
+            <span>Oyun odası</span>
+            <input class="room-name-input" data-room-name="game" value="Oyun Odası" maxlength="24" />
+            <select class="room-theme-select" data-room-theme="game" aria-label="Oyun odası rengi">
+              <option value="teal">Turkuaz</option><option value="purple">Mor</option><option value="gold">Altın</option><option value="blue">Mavi</option><option value="rose">Mercan</option>
+            </select>
+          </label>
+          <label class="room-pref">
+            <span>AFK odası</span>
+            <input class="room-name-input" data-room-name="afk" value="AFK" maxlength="24" />
+            <select class="room-theme-select" data-room-theme="afk" aria-label="AFK oda rengi">
+              <option value="gold">Altın</option><option value="purple">Mor</option><option value="teal">Turkuaz</option><option value="blue">Mavi</option><option value="rose">Mercan</option>
+            </select>
+          </label>
+          <div class="settings-divider"></div>
           <div class="settings-subtitle">SES KALİTESİ</div>
           <label class="setting-toggle">
             <span><strong>Gürültü azaltma</strong><small>Mikrofon arka plan seslerini azaltır</small></span>
@@ -333,11 +383,17 @@
             <input class="keybind-input" data-bind="leave" type="text" value="Escape" readonly aria-label="Ayrılma kısayol tuşu; atamak için tıklayın" />
           </label>
           <button type="submit" class="settings-save">Değişiklikleri Kaydet</button>
+          <button type="button" class="logout-button" id="logoutButton">Oturumu kapat</button>
         </form>
       </div>
     </section>
 
     <div class="toast" id="toast" role="status"></div>
-    <script src="app.js?v=6"></script>
+    <script src="app.js?v=12"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js"));
+      }
+    </script>
   </body>
 </html>

@@ -1,0 +1,19 @@
+{
+  "name": "HOLOS — Sesli Topluluk",
+  "short_name": "HOLOS",
+  "description": "Arkadaşlarınla oyun odalarında buluş, sesli sohbet et.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#151720",
+  "theme_color": "#171923",
+  "icons": [
+    {
+      "src": "./holos-app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
