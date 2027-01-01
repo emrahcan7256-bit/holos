@@ -279,7 +279,7 @@ document.querySelectorAll("[data-join]").forEach((button) => {
     document.getElementById("voiceStageTitle").textContent = button.dataset.join;
     document.querySelector(".voice-status span:last-child").textContent =
       `${button.dataset.join} / www.holos.com`;
-    showToast(`${button.dataset.join} odasına katılındı`);
+    showToast("Oda önizlemesi açıldı. Grup ses aktarımı için ses sunucusu gerekiyor.");
   });
 });
 
