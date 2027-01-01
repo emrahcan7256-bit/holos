@@ -83,11 +83,18 @@
               <span class="section-caret">⌄</span>
               SESLİ ODALAR
             </button>
-            <button class="channel voice-channel active" data-join="Oyun Sohbeti">
+            <button class="channel voice-channel room-bulent" data-join="Bülent" data-room="bulent">
               <span class="speaker-icon">
                 <svg viewBox="0 0 24 24"><path d="M11 5 6.5 9H3v6h3.5l4.5 4V5Zm5.5 1.5a7 7 0 0 1 0 11M14 9a3.5 3.5 0 0 1 0 6"/></svg>
               </span>
-              <span>Oyun Sohbeti</span>
+              <span>Bülent</span>
+              <span class="channel-count">3</span>
+            </button>
+            <button class="channel voice-channel room-game" data-join="Oyun Odası" data-room="game">
+              <span class="speaker-icon">
+                <svg viewBox="0 0 24 24"><path d="M11 5 6.5 9H3v6h3.5l4.5 4V5Zm5.5 1.5a7 7 0 0 1 0 11M14 9a3.5 3.5 0 0 1 0 6"/></svg>
+              </span>
+              <span>Oyun Odası</span>
               <span class="channel-count">3</span>
             </button>
             <div class="voice-members">
@@ -95,11 +102,11 @@
               <div class="voice-member"><div class="mini-avatar ava-2">E</div><span>Emre</span></div>
               <div class="voice-member"><div class="mini-avatar ava-3">D</div><span>Deniz</span></div>
             </div>
-            <button class="channel voice-channel" data-join="Bekleme Odası">
+            <button class="channel voice-channel room-afk" data-join="AFK" data-room="afk">
               <span class="speaker-icon">
                 <svg viewBox="0 0 24 24"><path d="M11 5 6.5 9H3v6h3.5l4.5 4V5Zm5.5 1.5a7 7 0 0 1 0 11M14 9a3.5 3.5 0 0 1 0 6"/></svg>
               </span>
-              <span>Bekleme Odası</span>
+              <span>AFK</span>
             </button>
           </div>
         </nav>
@@ -107,7 +114,7 @@
         <div class="voice-connection" id="voiceConnection" hidden>
           <div class="voice-status">
             <span class="voice-status-dot"></span>
-            <div><strong>Ses Odası Açık</strong><span>Oyun Sohbeti / HOLOS</span></div>
+            <div><strong>Ses Odası Açık</strong><span>Bülent / HOLOS</span></div>
           </div>
           <button id="disconnectVoice" class="disconnect-voice" aria-label="Sesli sohbetten ayrıl">×</button>
         </div>
@@ -154,7 +161,7 @@
           <div class="voice-stage-head">
             <div>
               <p><span class="live-pulse"></span> SES ODASI ÖNİZLEMESİ</p>
-              <h3 id="voiceStageTitle">Oyun Sohbeti</h3>
+              <h3 id="voiceStageTitle">Bülent</h3>
             </div>
             <div class="voice-quality"><span>ÖNİZLEME MODU</span><b>▂▄▆█</b></div>
           </div>
@@ -293,12 +300,44 @@
               <option value="Görünmez">Görünmez</option>
             </select>
           </label>
+          <div class="settings-divider"></div>
+          <div class="settings-subtitle">SES KALİTESİ</div>
+          <label class="setting-toggle">
+            <span><strong>Gürültü azaltma</strong><small>Mikrofon arka plan seslerini azaltır</small></span>
+            <input id="noiseSuppression" type="checkbox" checked />
+          </label>
+          <label class="setting-toggle">
+            <span><strong>Eko engelleme</strong><small>Hoparlör sesinin mikrofona dönmesini önler</small></span>
+            <input id="echoCancellation" type="checkbox" checked />
+          </label>
+          <label class="setting-toggle">
+            <span><strong>Otomatik ses seviyesi</strong><small>Mikrofon seviyesini dengeler</small></span>
+            <input id="autoGainControl" type="checkbox" checked />
+          </label>
+          <label class="setting-toggle">
+            <span><strong>Düşük gecikme</strong><small>Tarayıcı desteklerse mikrofon gecikmesini azaltır</small></span>
+            <input id="lowLatency" type="checkbox" checked />
+          </label>
+          <div class="settings-divider"></div>
+          <div class="settings-subtitle">TUŞ ATAMALARI</div>
+          <label class="keybind-setting">
+            <span>Mikrofonu aç/kapat</span>
+            <input class="keybind-input" data-bind="microphone" type="text" value="M" readonly aria-label="Mikrofon kısayol tuşu; atamak için tıklayın" />
+          </label>
+          <label class="keybind-setting">
+            <span>Sesi aç/kapat</span>
+            <input class="keybind-input" data-bind="deafen" type="text" value="D" readonly aria-label="Ses kısayol tuşu; atamak için tıklayın" />
+          </label>
+          <label class="keybind-setting">
+            <span>Ses odasından ayrıl</span>
+            <input class="keybind-input" data-bind="leave" type="text" value="Escape" readonly aria-label="Ayrılma kısayol tuşu; atamak için tıklayın" />
+          </label>
           <button type="submit" class="settings-save">Değişiklikleri Kaydet</button>
         </form>
       </div>
     </section>
 
     <div class="toast" id="toast" role="status"></div>
-    <script src="app.js?v=4"></script>
+    <script src="app.js?v=6"></script>
   </body>
 </html>
