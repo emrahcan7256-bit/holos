@@ -112,16 +112,36 @@ messageForm.addEventListener("submit", (event) => {
 });
 
 document.querySelectorAll(".server-icon").forEach((button) => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".server-icon").forEach((item) => item.classList.remove("active"));
-    button.classList.add("active");
-    if (button.classList.contains("add-server")) showToast("Yeni sunucu oluşturma hazır");
-    else if (!button.classList.contains("home-icon")) showToast(`${button.getAttribute("aria-label")} sunucusu açıldı`);
-  });
+  button.addEventListener("click", () => activateServer(button));
+});
+
+function activateServer(button) {
+  document.querySelectorAll(".server-icon").forEach((item) => item.classList.remove("active"));
+  button.classList.add("active");
+  if (!button.classList.contains("home-icon") && !button.classList.contains("add-server")) {
+    const name = button.getAttribute("aria-label");
+    document.querySelector(".server-header h1").textContent = name;
+    showToast(`${name} sunucusu açıldı`);
+  }
+}
+
+document.querySelector(".add-server").addEventListener("click", () => {
+  const name = window.prompt("Yeni sunucunun adı:");
+  if (!name?.trim()) return;
+  const server = document.createElement("button");
+  server.className = "server-icon";
+  server.textContent = name.trim().charAt(0).toUpperCase();
+  server.setAttribute("aria-label", name.trim());
+  server.addEventListener("click", () => activateServer(server));
+  document.querySelector(".rail-divider").after(server);
+  activateServer(server);
 });
 
 document.querySelector(".chevron").addEventListener("click", () => {
-  showToast("HOLOS sunucu menüsü");
+  const name = window.prompt("Sunucu adını değiştir:", document.querySelector(".server-header h1").textContent);
+  if (!name?.trim()) return;
+  document.querySelector(".server-header h1").textContent = name.trim();
+  showToast("Sunucu adı güncellendi");
 });
 
 document.querySelectorAll(".header-icon").forEach((button) => {
@@ -166,7 +186,10 @@ fileButton.addEventListener("click", () => {
 });
 
 const giftButton = document.querySelector('[aria-label="Hediye"]');
-giftButton.addEventListener("click", () => showToast("HOLOS Hediye kutusu açıldı"));
+giftButton.addEventListener("click", () => {
+  messageInput.value = `${messageInput.value}🎁 HOLOS hediyesi `;
+  messageInput.focus();
+});
 
 const gifButton = document.querySelector('[aria-label="GIF"]');
 gifButton.addEventListener("click", () => {
@@ -184,13 +207,45 @@ const stageMute = document.getElementById("stageMute");
 const stageDeafen = document.getElementById("stageDeafen");
 const stageDisconnect = document.getElementById("stageDisconnect");
 const voiceStage = document.getElementById("voiceStage");
+const muteButton = document.getElementById("muteButton");
+let microphoneStream = null;
+let microphoneMuted = true;
 
-stageMute.addEventListener("click", () => {
-  const muted = stageMute.classList.toggle("muted");
-  muteButton.classList.toggle("muted", muted);
-  stageMute.querySelector("span").textContent = muted ? "Kapalı" : "Mikrofon";
-  showToast(muted ? "Mikrofon kapatıldı" : "Mikrofon açıldı");
-});
+function renderMicrophoneState() {
+  stageMute.classList.toggle("muted", microphoneMuted);
+  muteButton.classList.toggle("muted", microphoneMuted);
+  stageMute.querySelector("span").textContent = microphoneMuted ? "Kapalı" : "Mikrofon";
+  muteButton.setAttribute("aria-label", microphoneMuted ? "Mikrofonu aç" : "Mikrofonu kapat");
+}
+
+async function toggleMicrophone() {
+  if (microphoneMuted) {
+    if (!microphoneStream) {
+      if (!navigator.mediaDevices?.getUserMedia) {
+        showToast("Mikrofon bu tarayıcıda kullanılamıyor");
+        return;
+      }
+      try {
+        microphoneStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      } catch {
+        showToast("Mikrofon izni verilmedi");
+        return;
+      }
+    }
+    microphoneStream.getAudioTracks().forEach((track) => { track.enabled = true; });
+    microphoneMuted = false;
+    showToast("Mikrofon açıldı");
+  } else {
+    if (microphoneStream) {
+      microphoneStream.getAudioTracks().forEach((track) => { track.enabled = false; });
+    }
+    microphoneMuted = true;
+    showToast("Mikrofon kapatıldı");
+  }
+  renderMicrophoneState();
+}
+
+stageMute.addEventListener("click", toggleMicrophone);
 
 stageDeafen.addEventListener("click", () => {
   const deafened = stageDeafen.classList.toggle("active");
@@ -206,6 +261,12 @@ function disconnectVoice() {
   document.querySelectorAll("[data-join]").forEach((item) => item.classList.remove("active"));
   document.getElementById("voiceConnection").hidden = true;
   voiceStage.classList.add("hidden");
+  if (microphoneStream) {
+    microphoneStream.getTracks().forEach((track) => track.stop());
+    microphoneStream = null;
+  }
+  microphoneMuted = true;
+  renderMicrophoneState();
   showToast("Sesli sohbetten ayrıldın");
 }
 
@@ -240,19 +301,5 @@ document.getElementById("shareScreen").addEventListener("click", async () => {
   }
 });
 
-muteButton.addEventListener("click", async () => {
-  const willMute = !muteButton.classList.contains("muted");
-  muteButton.classList.toggle("muted", willMute);
-  stageMute.classList.toggle("muted", willMute);
-  stageMute.querySelector("span").textContent = willMute ? "Kapalı" : "Mikrofon";
-  if (!willMute && navigator.mediaDevices?.getUserMedia) {
-    try {
-      await navigator.mediaDevices.getUserMedia({ audio: true });
-      showToast("Mikrofon açıldı");
-    } catch {
-      showToast("Mikrofon izni verilmedi");
-    }
-  } else {
-    showToast(willMute ? "Mikrofon kapatıldı" : "Mikrofon açıldı");
-  }
-});
+muteButton.addEventListener("click", toggleMicrophone);
+renderMicrophoneState();
