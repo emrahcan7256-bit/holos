@@ -4,10 +4,14 @@ const loginForm = document.getElementById("loginForm");
 const usernameInput = document.getElementById("usernameInput");
 const passwordInput = document.getElementById("passwordInput");
 const loginError = document.getElementById("loginError");
+let accountUsername = "emrahcan72";
+let accountPassword = "1222";
+const settingsModal = document.getElementById("settingsModal");
+const settingsForm = document.getElementById("settingsForm");
 
 loginForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  if (usernameInput.value.trim() === "emrahcan72" && passwordInput.value === "1222") {
+  if (usernameInput.value.trim() === accountUsername && passwordInput.value === accountPassword) {
     loginError.textContent = "";
     loginScreen.classList.add("hidden");
   } else {
@@ -19,6 +23,39 @@ document.getElementById("togglePassword").addEventListener("click", (event) => {
   const show = passwordInput.type === "password";
   passwordInput.type = show ? "text" : "password";
   event.currentTarget.textContent = show ? "Gizle" : "Göster";
+});
+
+document.getElementById("settingsButton").addEventListener("click", () => {
+  document.getElementById("settingsUsername").value = accountUsername;
+  document.getElementById("settingsPassword").value = "";
+  settingsModal.classList.add("open");
+  settingsModal.setAttribute("aria-hidden", "false");
+});
+
+document.querySelectorAll("[data-close-settings]").forEach((element) => {
+  element.addEventListener("click", () => {
+    settingsModal.classList.remove("open");
+    settingsModal.setAttribute("aria-hidden", "true");
+  });
+});
+
+settingsForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const username = document.getElementById("settingsUsername").value.trim();
+  const newPassword = document.getElementById("settingsPassword").value;
+  if (!username) {
+    showToast("Kullanıcı adı boş olamaz");
+    return;
+  }
+  accountUsername = username;
+  if (newPassword) accountPassword = newPassword;
+  document.querySelector(".user-meta strong").textContent = username;
+  document.getElementById("memberEmrahcan").textContent = username;
+  const status = document.getElementById("statusSelect").value;
+  document.querySelector(".user-meta span").textContent = status;
+  settingsModal.classList.remove("open");
+  settingsModal.setAttribute("aria-hidden", "true");
+  showToast("Ayarlar kaydedildi");
 });
 const welcomeName = document.getElementById("welcomeName");
 const messageInput = document.getElementById("messageInput");

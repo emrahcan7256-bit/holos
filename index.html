@@ -24,12 +24,12 @@
           <p>Arkadaşların seni bekliyor.</p>
           <label>
             Kullanıcı adı
-            <input id="usernameInput" type="text" value="emrahcan72" autocomplete="username" />
+            <input id="usernameInput" type="text" placeholder="Kullanıcı adınız" autocomplete="username" />
           </label>
           <label>
             Şifre
             <div class="password-input">
-              <input id="passwordInput" type="password" value="1222" autocomplete="current-password" />
+              <input id="passwordInput" type="password" placeholder="Şifreniz" autocomplete="current-password" />
               <button type="button" id="togglePassword" aria-label="Şifreyi göster">Göster</button>
             </div>
           </label>
@@ -127,7 +127,7 @@
           <button class="panel-icon" aria-label="Kulaklık">
             <svg viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13h3v5H4v-5Zm13 0h3v5h-3v-5Z"/></svg>
           </button>
-          <button class="panel-icon" aria-label="Ayarlar">
+          <button class="panel-icon" id="settingsButton" aria-label="Ayarlar">
             <svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.42 1.42-.06-.06A1.7 1.7 0 0 0 16.44 18a1.7 1.7 0 0 0-1.02 1.55V19.7h-2v-.15A1.7 1.7 0 0 0 12.4 18a1.7 1.7 0 0 0-1.88.34l-.06.06-1.42-1.42.06-.06A1.7 1.7 0 0 0 9.44 15a1.7 1.7 0 0 0-1.55-1.02H7.7v-2h.19A1.7 1.7 0 0 0 9.44 10a1.7 1.7 0 0 0-.34-1.88l-.06-.06 1.42-1.42.06.06A1.7 1.7 0 0 0 12.4 7a1.7 1.7 0 0 0 1.02-1.55v-.19h2v.19A1.7 1.7 0 0 0 16.44 7a1.7 1.7 0 0 0 1.88-.34l.06-.06 1.42 1.42-.06.06A1.7 1.7 0 0 0 19.4 10a1.7 1.7 0 0 0 1.55 1.02h.19v2h-.19A1.7 1.7 0 0 0 19.4 15Z"/></svg>
           </button>
         </footer>
@@ -211,7 +211,7 @@
         <h3>ÇEVRİMDIŞI — 2</h3>
         <div class="member">
           <div class="avatar user-avatar">M</div>
-          <div><strong>Emrahcan72</strong><span>Çevrimiçi</span></div>
+          <div><strong id="memberEmrahcan">Emrahcan72</strong><span>Çevrimiçi</span></div>
         </div>
         <div class="member offline">
           <div class="avatar ava-4">S</div>
@@ -219,6 +219,38 @@
         </div>
       </aside>
     </main>
+
+    <section class="settings-modal" id="settingsModal" aria-hidden="true">
+      <div class="settings-backdrop" data-close-settings></div>
+      <div class="settings-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+        <header class="settings-header">
+          <div>
+            <p>HOLOS HESABI</p>
+            <h2 id="settingsTitle">Ayarlar</h2>
+          </div>
+          <button class="settings-close" data-close-settings aria-label="Kapat">×</button>
+        </header>
+        <form id="settingsForm" class="settings-form">
+          <label>
+            Kullanıcı adı
+            <input id="settingsUsername" type="text" value="emrahcan72" autocomplete="username" />
+          </label>
+          <label>
+            Yeni şifre
+            <input id="settingsPassword" type="password" placeholder="Değiştirmek istemiyorsanız boş bırakın" autocomplete="new-password" />
+          </label>
+          <label>
+            Durum
+            <select id="statusSelect">
+              <option value="Çevrimiçi">Çevrimiçi</option>
+              <option value="Rahatsız Etmeyin">Rahatsız Etmeyin</option>
+              <option value="Görünmez">Görünmez</option>
+            </select>
+          </label>
+          <button type="submit" class="settings-save">Değişiklikleri Kaydet</button>
+        </form>
+      </div>
+    </section>
 
     <div class="toast" id="toast" role="status"></div>
     <script src="app.js"></script>
