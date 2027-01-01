@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>www.holos.com — Oyun ve Sesli Sohbet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <section class="login-screen" id="loginScreen">
+      <div class="login-card">
+        <div class="login-brand">
+          <div class="login-mark">H</div>
+          <div>
+            <p>SES &amp; OYUN TOPLULUĞU</p>
+            <h1>www.holos.com</h1>
+          </div>
+        </div>
+        <form id="loginForm" class="login-form">
+          <h2>Tekrar hoş geldin</h2>
+          <p>Arkadaşların seni bekliyor.</p>
+          <label>
+            Kullanıcı adı
+            <input id="usernameInput" type="text" value="emrahcan72" autocomplete="username" />
+          </label>
+          <label>
+            Şifre
+            <div class="password-input">
+              <input id="passwordInput" type="password" value="1222" autocomplete="current-password" />
+              <button type="button" id="togglePassword" aria-label="Şifreyi göster">Göster</button>
+            </div>
+          </label>
+          <button class="login-button" type="submit">Giriş Yap</button>
+          <div class="login-error" id="loginError" role="alert"></div>
+        </form>
+      </div>
+    </section>
+
+    <main class="app-shell">
+      <aside class="server-rail" aria-label="Sunucular">
+        <button class="server-icon home-icon active" aria-label="Ana sayfa">
+          <svg viewBox="0 0 24 24"><path d="M12 3 3.5 9.2v10.3h5.7v-6h5.6v6h5.7V9.2L12 3Z"/></svg>
+        </button>
+        <div class="rail-divider"></div>
+        <button class="server-icon server-luma" aria-label="HOLOS">H</button>
+        <button class="server-icon server-gaming" aria-label="Gaming">G</button>
+        <button class="server-icon server-studio" aria-label="Studio">S</button>
+        <button class="server-icon add-server" aria-label="Sunucu ekle">+</button>
+      </aside>
+
+      <aside class="sidebar">
+        <header class="server-header">
+          <div>
+            <p class="server-eyebrow">TOPLULUK</p>
+            <h1>HOLOS</h1>
+          </div>
+          <button class="icon-button chevron" aria-label="Sunucu menüsü">⌄</button>
+        </header>
+
+        <nav class="channel-nav" aria-label="Kanallar">
+          <div class="nav-section">
+            <button class="section-title" data-toggle-section>
+              <span class="section-caret">⌄</span>
+              SOHBET
+            </button>
+            <button class="channel text-channel active" data-channel="genel">
+              <span class="channel-symbol">#</span><span>genel</span>
+              <span class="unread-dot"></span>
+            </button>
+            <button class="channel text-channel" data-channel="etkinlikler">
+              <span class="channel-symbol">#</span><span>etkinlikler</span>
+            </button>
+            <button class="channel text-channel" data-channel="müzik">
+              <span class="channel-symbol">#</span><span>müzik</span>
+            </button>
+          </div>
+
+          <div class="nav-section">
+            <button class="section-title" data-toggle-section>
+              <span class="section-caret">⌄</span>
+              SESLİ ODALAR
+            </button>
+            <button class="channel voice-channel active" data-join="Oyun Sohbeti">
+              <span class="speaker-icon">
+                <svg viewBox="0 0 24 24"><path d="M11 5 6.5 9H3v6h3.5l4.5 4V5Zm5.5 1.5a7 7 0 0 1 0 11M14 9a3.5 3.5 0 0 1 0 6"/></svg>
+              </span>
+              <span>Oyun Sohbeti</span>
+              <span class="channel-count">3</span>
+            </button>
+            <div class="voice-members">
+              <div class="voice-member"><div class="mini-avatar ava-1">A</div><span>Alara</span></div>
+              <div class="voice-member"><div class="mini-avatar ava-2">E</div><span>Emre</span></div>
+              <div class="voice-member"><div class="mini-avatar ava-3">D</div><span>Deniz</span></div>
+            </div>
+            <button class="channel voice-channel" data-join="Bekleme Odası">
+              <span class="speaker-icon">
+                <svg viewBox="0 0 24 24"><path d="M11 5 6.5 9H3v6h3.5l4.5 4V5Zm5.5 1.5a7 7 0 0 1 0 11M14 9a3.5 3.5 0 0 1 0 6"/></svg>
+              </span>
+              <span>Bekleme Odası</span>
+            </button>
+          </div>
+        </nav>
+
+        <div class="voice-connection" id="voiceConnection">
+          <div class="voice-status">
+            <span class="voice-status-dot"></span>
+            <div><strong>Ses Bağlantısı Kuruldu</strong><span>Oyun Sohbeti / HOLOS</span></div>
+          </div>
+          <button id="disconnectVoice" class="disconnect-voice" aria-label="Sesli sohbetten ayrıl">×</button>
+        </div>
+
+        <footer class="user-panel">
+          <div class="avatar-wrap">
+            <div class="avatar user-avatar">M</div>
+            <span class="status-dot"></span>
+          </div>
+          <div class="user-meta">
+            <strong>Emrahcan</strong>
+            <span>Çevrimiçi</span>
+          </div>
+          <button class="panel-icon" id="muteButton" aria-label="Mikrofonu kapat">
+            <svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V7a3 3 0 0 0-6 0v4a3 3 0 0 0 3 3Zm-5-3a5 5 0 0 0 10 0M12 16v4m-3 0h6"/></svg>
+          </button>
+          <button class="panel-icon" aria-label="Kulaklık">
+            <svg viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13h3v5H4v-5Zm13 0h3v5h-3v-5Z"/></svg>
+          </button>
+          <button class="panel-icon" aria-label="Ayarlar">
+            <svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.42 1.42-.06-.06A1.7 1.7 0 0 0 16.44 18a1.7 1.7 0 0 0-1.02 1.55V19.7h-2v-.15A1.7 1.7 0 0 0 12.4 18a1.7 1.7 0 0 0-1.88.34l-.06.06-1.42-1.42.06-.06A1.7 1.7 0 0 0 9.44 15a1.7 1.7 0 0 0-1.55-1.02H7.7v-2h.19A1.7 1.7 0 0 0 9.44 10a1.7 1.7 0 0 0-.34-1.88l-.06-.06 1.42-1.42.06.06A1.7 1.7 0 0 0 12.4 7a1.7 1.7 0 0 0 1.02-1.55v-.19h2v.19A1.7 1.7 0 0 0 16.44 7a1.7 1.7 0 0 0 1.88-.34l.06-.06 1.42 1.42-.06.06A1.7 1.7 0 0 0 19.4 10a1.7 1.7 0 0 0 1.55 1.02h.19v2h-.19A1.7 1.7 0 0 0 19.4 15Z"/></svg>
+          </button>
+        </footer>
+      </aside>
+
+      <section class="chat-panel">
+        <header class="chat-header">
+          <div class="chat-title">
+            <span class="hash">#</span>
+            <h2 id="channelTitle">genel</h2>
+          </div>
+          <div class="header-actions">
+            <button class="header-icon" aria-label="Bildirimler">
+              <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 20h4"/></svg>
+            </button>
+            <button class="header-icon" aria-label="Üyeler">
+              <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm13 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </button>
+            <label class="search-box"><input type="search" placeholder="Ara" /><span>⌕</span></label>
+          </div>
+        </header>
+
+        <div class="message-area" id="messageArea">
+          <div class="welcome-block">
+            <div class="welcome-icon">#</div>
+            <h3><span id="welcomeName">genel</span> kanalına hoş geldin!</h3>
+            <p>Bu kanalın başlangıcı. İlk sohbeti başlat.</p>
+          </div>
+
+          <div class="message">
+            <div class="avatar ava-1">A</div>
+            <div class="message-body">
+              <div class="message-head"><strong>Alara</strong><time>Bugün 14:32</time></div>
+              <p>Akşam sesli sohbete kimler katılır? 🎧</p>
+              <div class="reactions"><button>👋 <span>4</span></button><button>🎉 <span>2</span></button></div>
+            </div>
+          </div>
+
+          <div class="message">
+            <div class="avatar ava-2">E</div>
+            <div class="message-body">
+              <div class="message-head"><strong>Emre</strong><time>Bugün 14:35</time></div>
+              <p>Ben varım. Yeni listenin arkadaşlarını da davet edelim.</p>
+            </div>
+          </div>
+
+          <div class="message">
+            <div class="avatar ava-3">D</div>
+            <div class="message-body">
+              <div class="message-head"><strong>Deniz</strong><time>Bugün 14:38</time></div>
+              <p>Harika, 20.00’de Oyun Sohbeti’nde buluşalım.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="composer-wrap">
+          <form class="composer" id="messageForm">
+            <button type="button" class="composer-button" aria-label="Dosya ekle">+</button>
+            <input id="messageInput" type="text" placeholder="#genel kanalına mesaj gönder" autocomplete="off" />
+            <button type="button" class="composer-button gift" aria-label="Hediye">♢</button>
+            <button type="button" class="composer-button" aria-label="GIF">GIF</button>
+            <button type="submit" class="composer-send" aria-label="Gönder">➤</button>
+          </form>
+        </div>
+      </section>
+
+      <aside class="members-panel">
+        <h3>ÇEVRİMİÇİ — 3</h3>
+        <div class="member">
+          <div class="avatar-wrap"><div class="avatar ava-1">A</div><span class="status-dot"></span></div>
+          <div><strong>Alara</strong><span>HOLOS’da</span></div>
+        </div>
+        <div class="member">
+          <div class="avatar-wrap"><div class="avatar ava-2">E</div><span class="status-dot idle"></span></div>
+          <div><strong>Emre</strong><span>Oyun bekliyor</span></div>
+        </div>
+        <div class="member">
+          <div class="avatar-wrap"><div class="avatar ava-3">D</div><span class="status-dot"></span></div>
+          <div><strong>Deniz</strong><span>Dinliyor</span></div>
+        </div>
+        <h3>ÇEVRİMDIŞI — 2</h3>
+        <div class="member">
+          <div class="avatar user-avatar">M</div>
+          <div><strong>Emrahcan72</strong><span>Çevrimiçi</span></div>
+        </div>
+        <div class="member offline">
+          <div class="avatar ava-4">S</div>
+          <div><strong>Sena</strong><span>Çevrimdışı</span></div>
+        </div>
+      </aside>
+    </main>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
