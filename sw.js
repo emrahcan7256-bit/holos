@@ -1,9 +1,10 @@
-const CACHE_NAME = "holos-shell-v10";
+const CACHE_NAME = "holos-shell-v16";
 const SHELL_FILES = [
   "./",
   "./index.html",
-  "./styles.css?v=5",
-  "./app.js?v=12",
+  "./styles.css?v=9",
+  "./supabase-config.js?v=1",
+  "./app.js?v=19",
   "./manifest.webmanifest",
   "./holos-app-icon.svg",
 ];

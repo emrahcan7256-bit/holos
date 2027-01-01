@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=5" />
+    <link rel="stylesheet" href="styles.css?v=9" />
   </head>
   <body>
     <section class="login-screen" id="loginScreen">
@@ -33,9 +33,13 @@
           </div>
           <h2 id="authTitle">Tekrar hoş geldin</h2>
           <p id="authSubtitle">Arkadaşların seni bekliyor.</p>
-          <label>
+          <label id="usernameRow" hidden>
             Kullanıcı adı
-            <input id="usernameInput" type="text" placeholder="Kullanıcı adınız" autocomplete="username" />
+            <input id="usernameInput" type="text" placeholder="Kullanıcı adınız" autocomplete="username" maxlength="24" />
+          </label>
+          <label id="emailRow">
+            E-posta
+            <input id="emailInput" type="email" placeholder="E-posta adresiniz" autocomplete="email" required />
           </label>
           <label>
             Şifre
@@ -50,21 +54,31 @@
           </label>
           <button class="login-button" id="authSubmit" type="submit">Giriş Yap</button>
           <div class="login-error" id="loginError" role="alert"></div>
-          <p class="local-account-note">Hesap bu cihazda saklanır; başka cihazlarda kullanılamaz.</p>
+          <p class="local-account-note" id="accountNote">Hesabın güvenli şekilde sunucuda saklanır ve cihazlar arasında kullanılabilir.</p>
         </form>
+        <div class="copyright-footer">© 2027 Emrah Can · HOLOS<br />Yapımcı ve telif hakkı sahibi</div>
       </div>
     </section>
 
     <main class="app-shell">
-      <aside class="server-rail" aria-label="Sunucular">
-        <button class="server-icon home-icon active" aria-label="Ana sayfa">
+      <aside class="server-rail" aria-label="HOLOS gezinme">
+        <button class="server-icon home-icon active rail-action" data-rail-action="home" title="Ana sayfa" aria-label="Ana sayfa">
           <svg viewBox="0 0 24 24"><path d="M12 3 3.5 9.2v10.3h5.7v-6h5.6v6h5.7V9.2L12 3Z"/></svg>
         </button>
         <div class="rail-divider"></div>
-        <button class="server-icon server-luma" aria-label="HOLOS">H</button>
-        <button class="server-icon server-gaming" aria-label="Gaming">G</button>
-        <button class="server-icon server-studio" aria-label="Studio">S</button>
-        <button class="server-icon add-server" aria-label="Sunucu ekle">+</button>
+        <button class="server-icon rail-action" data-rail-action="voice" title="Ses odaları" aria-label="Ses odaları">
+          <svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-4 0h8M3 9v4m18-4v4"/></svg>
+        </button>
+        <button class="server-icon rail-action" data-rail-action="chat" title="Mesajlar" aria-label="Mesajlar">
+          <svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 9 9 0 0 1-4-.9L4 20l1-3.3a7.1 7.1 0 0 1-1-3.7A7.5 7.5 0 0 1 12 5.5a7.5 7.5 0 0 1 8 6Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg>
+        </button>
+        <button class="server-icon rail-action" data-rail-action="members" title="Üyeler" aria-label="Üyeler">
+          <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm13 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </button>
+        <div class="rail-spacer"></div>
+        <button class="server-icon rail-action" id="railSettingsButton" data-rail-action="settings" title="Ayarlar" aria-label="Ayarlar">
+          <svg viewBox="0 0 24 24"><path d="m12 8 1 .3.8-1.5 2 1.2-.8 1.5.7.8 1.7-.2.4 2.3-1.7.3-.3 1 1 1.3-1.8 1.5-1.2-1.2-1 .3-.4 1.7h-2.3l-.4-1.7-1-.3-1.2 1.2-1.8-1.5 1-1.3-.3-1-1.7-.3.4-2.3 1.7.2.7-.8-.8-1.5 2-1.2.8 1.5 1-.3Z"/><circle cx="12" cy="12.5" r="2.2"/></svg>
+        </button>
       </aside>
 
       <aside class="sidebar">
@@ -107,28 +121,32 @@
                 <svg viewBox="0 0 24 24"><path d="M11 5 6.5 9H3v6h3.5l4.5 4V5Zm5.5 1.5a7 7 0 0 1 0 11M14 9a3.5 3.5 0 0 1 0 6"/></svg>
               </span>
               <span class="room-name-label">Bülent</span>
-              <span class="channel-count">3</span>
+              <span class="channel-count" data-room-count="bulent">0</span>
             </button>
+            <div class="voice-members" data-members-room="bulent"></div>
             <button class="channel voice-channel room-game" data-join="Oyun Odası" data-room="game">
               <span class="speaker-icon">
                 <svg viewBox="0 0 24 24"><path d="M11 5 6.5 9H3v6h3.5l4.5 4V5Zm5.5 1.5a7 7 0 0 1 0 11M14 9a3.5 3.5 0 0 1 0 6"/></svg>
               </span>
               <span class="room-name-label">Oyun Odası</span>
-              <span class="channel-count">3</span>
+              <span class="channel-count" data-room-count="game">0</span>
             </button>
-            <div class="voice-members">
-              <div class="voice-member"><div class="mini-avatar ava-1">A</div><span>Alara</span></div>
-              <div class="voice-member"><div class="mini-avatar ava-2">E</div><span>Emre</span></div>
-              <div class="voice-member"><div class="mini-avatar ava-3">D</div><span>Deniz</span></div>
-            </div>
+            <div class="voice-members" data-members-room="game"></div>
             <button class="channel voice-channel room-afk" data-join="AFK" data-room="afk">
               <span class="speaker-icon">
                 <svg viewBox="0 0 24 24"><path d="M11 5 6.5 9H3v6h3.5l4.5 4V5Zm5.5 1.5a7 7 0 0 1 0 11M14 9a3.5 3.5 0 0 1 0 6"/></svg>
               </span>
               <span class="room-name-label">AFK</span>
+              <span class="channel-count" data-room-count="afk">0</span>
             </button>
+            <div class="voice-members" data-members-room="afk"></div>
           </div>
         </nav>
+
+        <button class="admin-entry" id="adminEntry" type="button" hidden>
+          <svg viewBox="0 0 24 24"><path d="m12 3 2.1 1.2 2.4-.2 1.1 2.1 2.1 1.1-.2 2.4L21 12l-1.2 2.1.2 2.4-2.1 1.1-1.1 2.1-2.4-.2L12 21l-2.1-1.2-2.4.2-1.1-2.1-2.1-1.1.2-2.4L3 12l1.2-2.1L4 7.5l2.1-1.1 1.1-2.1 2.4.2L12 3Z"/><circle cx="12" cy="12" r="3"/></svg>
+          Yönetici alanı
+        </button>
 
         <div class="voice-connection" id="voiceConnection" hidden>
           <div class="voice-status">
@@ -157,6 +175,7 @@
             <svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.42 1.42-.06-.06A1.7 1.7 0 0 0 16.44 18a1.7 1.7 0 0 0-1.02 1.55V19.7h-2v-.15A1.7 1.7 0 0 0 12.4 18a1.7 1.7 0 0 0-1.88.34l-.06.06-1.42-1.42.06-.06A1.7 1.7 0 0 0 9.44 15a1.7 1.7 0 0 0-1.55-1.02H7.7v-2h.19A1.7 1.7 0 0 0 9.44 10a1.7 1.7 0 0 0-.34-1.88l-.06-.06 1.42-1.42.06.06A1.7 1.7 0 0 0 12.4 7a1.7 1.7 0 0 0 1.02-1.55v-.19h2v.19A1.7 1.7 0 0 0 16.44 7a1.7 1.7 0 0 0 1.88-.34l.06-.06 1.42 1.42-.06.06A1.7 1.7 0 0 0 19.4 10a1.7 1.7 0 0 0 1.55 1.02h.19v2h-.19A1.7 1.7 0 0 0 19.4 15Z"/></svg>
           </button>
         </footer>
+        <div class="copyright-note">© 2027 HOLOS · Yapımcı: <strong>Emrah Can</strong></div>
       </aside>
 
       <section class="chat-panel">
@@ -179,13 +198,13 @@
         <div class="voice-stage" id="voiceStage" data-room="bulent">
           <div class="voice-stage-head">
             <div>
-              <p><span class="live-pulse"></span> SES ODASI ÖNİZLEMESİ</p>
+              <p><span class="live-pulse"></span> GERÇEK ZAMANLI SES ODASI</p>
               <h3 id="voiceStageTitle">Bülent</h3>
             </div>
             <div class="voice-art" aria-label="HOLOS mikrofon ve ses dalgası">
               <svg viewBox="0 0 48 48"><path d="M18 15a6 6 0 0 1 12 0v10a6 6 0 0 1-12 0V15Z"/><path d="M13 23v2a11 11 0 0 0 22 0v-2M24 36v6m-6 0h12M8 19v8m32-8v8"/></svg>
             </div>
-            <div class="voice-quality"><span>ÖNİZLEME MODU</span><b>▂▄▆█</b></div>
+            <div class="voice-quality" id="voiceQuality"><span>ODA BEKLENİYOR</span><b>—</b></div>
           </div>
           <div class="room-quick-switch" aria-label="Ses odaları">
             <button type="button" data-join="Bülent" data-room="bulent"><span class="room-name-label">Bülent</span></button>
@@ -193,22 +212,7 @@
             <button type="button" data-join="AFK" data-room="afk"><span class="room-name-label">AFK</span></button>
           </div>
           <div class="voice-grid" id="voiceGrid">
-            <div class="voice-user speaking" data-user="Emrahcan72">
-              <div class="voice-ring"><div class="avatar user-avatar">M</div><span class="speaking-bars">▥</span></div>
-              <strong>Emrahcan72</strong><span>Sen</span>
-            </div>
-            <div class="voice-user" data-user="Alara">
-              <div class="voice-ring"><div class="avatar ava-1">A</div></div>
-              <strong>Alara</strong><span>Konuşuyor</span>
-            </div>
-            <div class="voice-user" data-user="Emre">
-              <div class="voice-ring"><div class="avatar ava-2">E</div></div>
-              <strong>Emre</strong><span>Dinliyor</span>
-            </div>
-            <div class="voice-user" data-user="Deniz">
-              <div class="voice-ring"><div class="avatar ava-3">D</div></div>
-              <strong>Deniz</strong><span>Dinliyor</span>
-            </div>
+            <div class="voice-empty" id="voiceEmpty">Canlı sohbete katılmak için bir odaya gir.</div>
           </div>
           <div class="voice-controls">
             <button id="stageMute" class="voice-control" aria-label="Mikrofonu aç veya kapat">
@@ -275,31 +279,13 @@
       </section>
 
       <aside class="members-panel">
-        <h3>ÇEVRİMİÇİ — 3</h3>
-        <div class="member">
-          <div class="avatar-wrap"><div class="avatar ava-1">A</div><span class="status-dot"></span></div>
-          <div><strong>Alara</strong><span>HOLOS’da</span></div>
-        </div>
-        <div class="member">
-          <div class="avatar-wrap"><div class="avatar ava-2">E</div><span class="status-dot idle"></span></div>
-          <div><strong>Emre</strong><span>Oyun bekliyor</span></div>
-        </div>
-        <div class="member">
-          <div class="avatar-wrap"><div class="avatar ava-3">D</div><span class="status-dot"></span></div>
-          <div><strong>Deniz</strong><span>Dinliyor</span></div>
-        </div>
-        <h3>ÇEVRİMDIŞI — 2</h3>
-        <div class="member">
-          <div class="avatar user-avatar">M</div>
-          <div><strong id="memberEmrahcan">Emrahcan72</strong><span>Çevrimiçi</span></div>
-        </div>
-        <div class="member offline">
-          <div class="avatar ava-4">S</div>
-          <div><strong>Sena</strong><span>Çevrimdışı</span></div>
-        </div>
+        <h3 id="membersHeading">ODADAKİLER — 0</h3>
+        <div id="liveMembersList"></div>
+        <p class="members-empty" id="membersEmpty">Çevrimiçi üyeleri görmek için giriş yap.</p>
       </aside>
     </main>
 
+    <div id="remoteAudioContainer" hidden></div>
     <section class="settings-modal" id="settingsModal" aria-hidden="true">
       <div class="settings-backdrop" data-close-settings></div>
       <div class="settings-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
@@ -313,7 +299,7 @@
         <form id="settingsForm" class="settings-form">
           <label>
             Kullanıcı adı
-            <input id="settingsUsername" type="text" value="emrahcan72" autocomplete="username" />
+            <input id="settingsUsername" type="text" autocomplete="username" maxlength="24" />
           </label>
           <label>
             Yeni şifre
@@ -327,29 +313,32 @@
               <option value="Görünmez">Görünmez</option>
             </select>
           </label>
-          <div class="settings-divider"></div>
-          <div class="settings-subtitle">ODA İSİMLERİ VE RENKLERİ</div>
-          <label class="room-pref">
-            <span>Bülent odası</span>
-            <input class="room-name-input" data-room-name="bulent" value="Bülent" maxlength="24" />
-            <select class="room-theme-select" data-room-theme="bulent" aria-label="Bülent oda rengi">
-              <option value="purple">Mor</option><option value="teal">Turkuaz</option><option value="gold">Altın</option><option value="blue">Mavi</option><option value="rose">Mercan</option>
-            </select>
-          </label>
-          <label class="room-pref">
-            <span>Oyun odası</span>
-            <input class="room-name-input" data-room-name="game" value="Oyun Odası" maxlength="24" />
-            <select class="room-theme-select" data-room-theme="game" aria-label="Oyun odası rengi">
-              <option value="teal">Turkuaz</option><option value="purple">Mor</option><option value="gold">Altın</option><option value="blue">Mavi</option><option value="rose">Mercan</option>
-            </select>
-          </label>
-          <label class="room-pref">
-            <span>AFK odası</span>
-            <input class="room-name-input" data-room-name="afk" value="AFK" maxlength="24" />
-            <select class="room-theme-select" data-room-theme="afk" aria-label="AFK oda rengi">
-              <option value="gold">Altın</option><option value="purple">Mor</option><option value="teal">Turkuaz</option><option value="blue">Mavi</option><option value="rose">Mercan</option>
-            </select>
-          </label>
+          <div id="adminRoomSettings" hidden>
+            <div class="settings-divider"></div>
+            <div class="settings-subtitle">ODA İSİMLERİ VE RENKLERİ</div>
+            <label class="room-pref">
+              <span>Bülent odası</span>
+              <input class="room-name-input" data-room-name="bulent" value="Bülent" maxlength="24" />
+              <select class="room-theme-select" data-room-theme="bulent" aria-label="Bülent oda rengi">
+                <option value="purple">Mor</option><option value="teal">Turkuaz</option><option value="gold">Altın</option><option value="blue">Mavi</option><option value="rose">Mercan</option>
+              </select>
+            </label>
+            <label class="room-pref">
+              <span>Oyun odası</span>
+              <input class="room-name-input" data-room-name="game" value="Oyun Odası" maxlength="24" />
+              <select class="room-theme-select" data-room-theme="game" aria-label="Oyun odası rengi">
+                <option value="teal">Turkuaz</option><option value="purple">Mor</option><option value="gold">Altın</option><option value="blue">Mavi</option><option value="rose">Mercan</option>
+              </select>
+            </label>
+            <label class="room-pref">
+              <span>AFK odası</span>
+              <input class="room-name-input" data-room-name="afk" value="AFK" maxlength="24" />
+              <select class="room-theme-select" data-room-theme="afk" aria-label="AFK oda rengi">
+                <option value="gold">Altın</option><option value="purple">Mor</option><option value="teal">Turkuaz</option><option value="blue">Mavi</option><option value="rose">Mercan</option>
+              </select>
+            </label>
+            <div class="settings-divider"></div>
+          </div>
           <div class="settings-divider"></div>
           <div class="settings-subtitle">SES KALİTESİ</div>
           <label class="setting-toggle">
@@ -388,8 +377,42 @@
       </div>
     </section>
 
+    <section class="admin-modal" id="adminModal" aria-hidden="true">
+      <div class="admin-backdrop" data-close-admin></div>
+      <div class="admin-card" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+        <header class="admin-header">
+          <div class="admin-emblem">
+            <svg viewBox="0 0 24 24"><path d="m12 3 2.1 1.2 2.4-.2 1.1 2.1 2.1 1.1-.2 2.4L21 12l-1.2 2.1.2 2.4-2.1 1.1-1.1 2.1-2.4-.2L12 21l-2.1-1.2-2.4.2-1.1-2.1-2.1-1.1.2-2.4L3 12l1.2-2.1L4 7.5l2.1-1.1 1.1-2.1 2.4.2L12 3Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <div><p>SAHİP KONTROL MERKEZİ</p><h2 id="adminTitle">Yönetici alanı</h2></div>
+          <button type="button" class="settings-close" data-close-admin aria-label="Kapat">×</button>
+        </header>
+        <div class="admin-content">
+          <div class="admin-owner">
+            <span class="admin-online-dot"></span>
+            <div><strong>Emrah Can</strong><span>HOLOS yapımcısı · Sunucuda doğrulanmış yönetici</span></div>
+            <span class="owner-badge">SAHİP</span>
+          </div>
+          <label class="admin-field">Site başlığı
+            <input id="adminSiteName" type="text" maxlength="40" value="www.holos.com" />
+          </label>
+          <button type="button" class="settings-save" id="saveAdminSite">Site adını kaydet</button>
+          <button type="button" class="admin-settings-link" id="adminOpenSettings">
+            <span><strong>Oda ve ses tercihleri</strong><small>Odaları, renkleri, filtreleri ve kısayolları yönet</small></span><b>›</b>
+          </button>
+          <div class="admin-copyright">
+            <strong>© 2027 Emrah Can</strong>
+            <span>HOLOS · Yapımcı ve telif hakkı sahibi</span>
+          </div>
+          <p class="admin-security-note">Yönetici rolü Supabase profilinde doğrulanır ve ortak ayarlara erişim veritabanı RLS kurallarıyla korunur. İstemcide yalnızca herkese açık publishable key bulunur; gizli service_role anahtarı eklenmez.</p>
+        </div>
+      </div>
+    </section>
+
     <div class="toast" id="toast" role="status"></div>
-    <script src="app.js?v=12"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+    <script src="supabase-config.js?v=1"></script>
+    <script src="app.js?v=19"></script>
     <script>
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js"));
